@@ -1,253 +1,266 @@
 <script>
-import { store } from '../store.js';
-import MainCircle from '../components/MainCircle.vue'
+import { Swiper, SwiperSlide } from "swiper/vue";
 
-import { Swiper, SwiperSlide } from 'swiper/vue';
-import 'swiper/css/navigation';
+// Import Swiper core styles
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
 
-// Import Swiper styles
-import 'swiper/css';
-
-import 'swiper/css/pagination';
-
-// import required modules
-import { Pagination, Navigation } from 'swiper/modules';
+// Import required modules
+import { Pagination, Navigation } from "swiper/modules";
 
 export default {
-    data() {
-        return {
-            Experts: [
-
-            {
-                image: "biker1.jpg",
-                name: "Michael Lee",
-                profession: "Biker",
-            },
-
-            {
-                image: "biker2.jpg",
-                name: "Robert Lee",
-                profession: "Biker",
-            },
-
-            {
-                image: "biker3.jpg",
-                name: "John Doe",
-                profession: "Biker",
-            },
-
-            {
-                image: "biker4.jpg",
-                name: "Emily Brown",
-                profession: "Biker",
-            },
-            {
-                image: "biker4.jpg",
-                name: "Emily Brown",
-                profession: "Biker",
-            },
-
-            ]   
-        };
-     },
-
-     components: {
-        Swiper,
-        SwiperSlide,
-
+  data() {
+    return {
+      Experts: [
+        { image: "biker1.jpg", name: "Michael Lee", profession: "Biker" },
+        { image: "biker2.jpg", name: "Emily Brown", profession: "Biker" },
+        { image: "biker3.jpg", name: "John Doe", profession: "Biker" },
+        { image: "biker4.jpg", name: "Robert Nick", profession: "Biker" },
+      ],
+      swiperBreakpoints: {
+        320: { slidesPerView: 1, spaceBetween: 16 },
+        576: { slidesPerView: 2, spaceBetween: 18 },
+        992: { slidesPerView: 3, spaceBetween: 22 },
+        1200: { slidesPerView: 4, spaceBetween: 26 },
+      },
+    };
+  },
+  components: { Swiper, SwiperSlide },
+  setup() {
+    return { modules: [Pagination, Navigation] };
+  },
+  methods: {
+    getImagePath(imgPath) {
+      return new URL(`../assets/img/${imgPath}`, import.meta.url).href;
     },
-    
-    setup() {
-      return {
-        modules: [Pagination, Navigation],
-      };
-    
-      
-    },
-
-    methods:{
-		getImagePath: function(imgPath){
-			return new URL(imgPath, import.meta.url).href;
-		},
-	}
-   
+  },
 };
-
-
 </script>
 
 <template>
+  <section id="expert-staff" class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold in-page pt-3">Our Expert Staff</h2>
+        <p class="text-muted">Learn cycling from the pros.</p>
+      </div>
 
-    <section id="expert-staff" class="swiper-section py-5">
-        <div class="container">
-            <div class="text-center mb-5">
-                <h2 class="fw-bold in-page pt-3">Our Expert Staff</h2>
-                <p>Learn golf from the pros.</p>
+      <Swiper
+        class="experts-swiper"
+        :modules="modules"
+        :loop="true"
+        :grabCursor="true"
+        :breakpoints="swiperBreakpoints"
+        :navigation="{ nextEl: '.experts-next', prevEl: '.experts-prev' }"
+        :pagination="{ el: '.experts-pagination text-center', clickable: true }"
+      >
+        <SwiperSlide v-for="(elem, i) in Experts" :key="'exp-' + i">
+          <article class="expert-card">
+            <div class="image-wrap">
+              <img
+                :src="getImagePath(elem.image)"
+                :alt="`${elem.name}, ${elem.profession}`"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="overlay"></div>
             </div>
 
-            <swiper
-            
-            :slidesPerView="4"
-            :spaceBetween="20"
-            :loop="true"
-            :freeMode="true" 
-            :breakpoints="{
-                '390': {
-            slidesPerView: 1,
-            spaceBetween: 20,
-            },
-                '640': {
-            slidesPerView: 1,
-            spaceBetween: 20,
-            },
-                '768': {
-            slidesPerView: 2,
-            spaceBetween: 40,
-            },
-                '992px': {
-            slidesPerView: 3,
-            spaceBetween: 50,
-             },
-                '1200': {
-            slidesPerView: 3,
-            spaceBetween: 50,
-             },
-                '1400': {
-            slidesPerView: 4,
-            spaceBetween: 50,
-             },
-            }"
+            <footer class="info">
+              <h3 class="name">{{ elem.name }}</h3>
+              <p class="role">{{ elem.profession }}</p>
 
-            :modules="modules"
-            class="mySwiper"     
-            >
-                <swiper-slide v-for="(elem, i) in Experts">
-                    <div class="card">
-                        <div class="card_content text-center d-flex flex-column align-items-center justify-content-center">
-                            <div class="image-section">
-                                <img :src="getImagePath('../assets/img/' + elem.image)" alt="">
-                            </div>
+              <nav class="socials" aria-label="Social links">
+                <a href="#" aria-label="Facebook" class="social-btn">
+                  <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="#" aria-label="Instagram" class="social-btn">
+                  <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="#" aria-label="Twitter" class="social-btn">
+                  <i class="fa-brands fa-twitter"></i>
+                </a>
+              </nav>
+            </footer>
+          </article>
+        </SwiperSlide>
+      </Swiper>
 
-                        </div>
+      <!-- Controls -->
+      <div
+        class="experts-controls d-flex align-items-center justify-content-center gap-3 mt-4"
+      >
+        <button
+          type="button"
+          class="experts-prev ctrl-btn"
+          aria-label="Previous slide"
+        ><i class="fa-solid fa-chevron-left"></i></button>
+       
 
-                        <div class="black-section d-flex flex-column align-items-center justify-content-center">
-                                <p>{{ elem.name }}</p>
-                                <p>{{ elem.profession }}</p>
-                                <div class="d-flex align-items-center">
-                                    <i class="fa-brands fa-facebook-f"></i>
-                                    <i class="fa-brands fa-instagram"></i>
-                                    <i class="fa-brands fa-twitter"></i>
-                                </div>
-                            </div>
-                    </div>
-                </swiper-slide>
-            </swiper>
-        </div>
-    </section>
-
+        <div class="experts-pagination"></div>
+        <button
+          type="button"
+          class="experts-next ctrl-btn"
+          aria-label="Next slide"
+        ><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </section>
 </template>
 
 <style lang="scss" scoped>
-
-.image-section {
-    width: 100%;
+.container {
+  max-width: 1140px;
 }
-#expert-staff {
+
+.experts-swiper {
+  overflow: visible;
+}
+
+/* Card */
+.expert-card {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+  }
+}
+
+.image-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+
   img {
     width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1);
+    transition: transform 0.35s ease;
   }
 
-  .card {
-    position: relative;
-    overflow: hidden;
-    border: 10px solid #fbfbfb;
-    animation: rollIn 1.5s ease-out forwards;
-
-    .image-section {
-      position: relative;
-      overflow: hidden;
-
-      img {
-        width: 100%;
-        display: block;
-        transition: transform 0.3s ease-in-out;
-        z-index: 2;
-      }
-
-      &::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-color: rgba(0, 0, 0, 0);
-        z-index: 1;
-        transition: background-color 0.3s ease-in-out;
-      }
-    }
-
-    &:hover .image-section::before {
-      background-color: rgba(0, 0, 0, 0.5);
-    }
-
-    &:hover .image-section img {
-      transform: scale(1.1);
-    }
-
-    .black-section {
-      position: absolute;
-      background-color: black;
-      width: 100%;
-      height: 120px;
-      z-index: 1;
-      bottom: 0;
-      color: white;
-      line-height: 0.5;
-
-      i {
-        color: white;
-        padding: 5px;
-      }
-
-      > p:nth-child(2) {
-        color: grey;
-      }
-
-      @keyframes bounce {
-        0%, 20%, 50%, 80%, 100% {
-          transform: translateY(0);
-        }
-        40% {
-          transform: translateY(-20px);
-        }
-        60% {
-          transform: translateY(-10px);
-        }
-        100% {
-          transform: translateY(0);
-        }
-      }
-    }
-
-    &:hover .black-section {
-      animation: bounce 1.5s ease 1 forwards;
-    }
-  }
-
-  @keyframes rollIn {
-    from {
-      transform: translateX(-100%);
-      opacity: 0;
-    }
-    to {
-      transform: translateX(0);
-      opacity: 1;
-    }
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.55) 0%,
+      rgba(0, 0, 0, 0.15) 60%,
+      transparent 100%
+    );
+    opacity: 0.85;
+    transition: opacity 0.35s ease;
   }
 }
 
+.expert-card:hover .image-wrap img {
+  transform: scale(1.08);
+}
+.expert-card:hover .image-wrap .overlay {
+  opacity: 0.65;
+}
 
+/* Info */
+.info {
+  background: #0f0f0f;
+  color: #fff;
+  padding: clamp(14px, 2.3vw, 18px);
+  text-align: center;
+}
 
+.name {
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
 
+.role {
+  font-size: 0.9rem;
+  opacity: 0.7;
+  margin-bottom: 10px;
+}
+
+/* Socials */
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.social-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 0.85rem;
+  transition: all 0.25s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: #e63946;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(230, 57, 70, 0.4);
+  }
+}
+
+/* Controls */
+.ctrl-btn {
+  --s: clamp(42px, 5vw, 50px);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  border: 2px solid #111;
+  background: #f5f5f5;
+  position: relative;
+  transition: background 0.25s ease;
+
+  &::after {
+    font-size: 16px;
+    color: #111;
+  }
+
+  &:hover {
+    background: #111;
+  }
+  &:hover::after {
+    color: #fff;
+  }
+}
+
+/* Pagination */
+.experts-pagination :deep(.swiper-pagination-bullet) {
+  width: 8px;
+  height: 8px;
+  background: #bbb;
+  opacity: 0.7;
+  margin: 0 4px !important;
+}
+.experts-pagination :deep(.swiper-pagination-bullet-active) {
+  background: #111;
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+/* Responsive */
+@media (max-width: 575.98px) {
+  .info {
+    padding: 14px;
+  }
+  .social-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
 </style>
