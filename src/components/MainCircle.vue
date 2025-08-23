@@ -21,7 +21,7 @@ export default {
 </script>
 
 <template>
-  <section class="my-5 reveal">
+  <section id="mainCircle" class="reveal">
     <div class="container">
       <div class="row align-items-center g-4">
         <!-- IMG -->
@@ -106,6 +106,12 @@ export default {
 </template>
 
 <style lang="scss" scoped>
+#mainCircle {
+    margin-bottom: 10rem;
+    @media (max-width: 991.98px) {
+    margin-bottom: 0;
+  }
+}
 /* ---------- Layout base ---------- */
 .container {
   max-width: 1140px;
